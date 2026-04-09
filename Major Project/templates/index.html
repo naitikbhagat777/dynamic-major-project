@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-left">
+        🛒 MyStore
+    </div>
+
+    <div class="nav-search">
+    <form method="GET" action="/">
+        <input type="text" name="search" placeholder="Search products...">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+    <div class="nav-right">
+        <a href="{{ url_for('cart') }}">Cart 🛍️</a>
+    </div>
+</div>
+<h1>Products</h1>
+
+<!-- PRODUCT GRID -->
+<div class="products">
+    {% for product in products %}
+    <div class="card">
+
+        <h3>{{ product.name }}</h3>
+
+        <!-- IMAGE -->
+        <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="product">
+
+        <!-- PRICE -->
+        <p class="price">₹{{ product.price }}</p>
+
+        <!-- BUTTONS -->
+        <a class="btn" href="{{ url_for('product', id=product.id) }}">View</a>
+        <br>
+        <a class="btn cart-btn" href="{{ url_for('add_to_cart', id=product.id) }}">Add to Cart</a>
+
+    </div>
+    {% endfor %}
+</div>
+
+<!-- CART LINK -->
+<div class="cart-link">
+    <a class="btn" href="{{ url_for('cart') }}">Go to Cart</a>
+</div>
+<a href="{{ url_for('cart') }}" class="go-cart">Go to Cart</a>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="product-detail">
+    <img src="{{ url_for('static', filename='images/' + product.image) }}">
+
+    <div class="details">
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+
+        <h2 class="price">₹{{ product.price }}</h2>
+
+        <a href="/add_to_cart/{{ product.id }}" class="btn cart">Add to Cart</a>
+        <a href="/" class="btn view">Back</a>
+    </div>
+</div>
